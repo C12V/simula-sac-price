@@ -7,16 +7,23 @@
   <link rel="stylesheet" href="css/simula.css">
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-inner">
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-meta">
+        <span>Caderno de Crédito Imobiliário</span>
+        <span>Cálculo local · Tabela SAC &amp; Price</span>
+      </div>
       <h1>Simulador SAC e Price</h1>
-      <p>Compare prestacoes, saldo devedor, juros totais e impacto de amortizacoes extras sem sair do navegador.</p>
+      <p>Compare prestações, saldo devedor, juros totais e impacto de amortizações extras sem sair do navegador.</p>
     </div>
   </header>
 
-  <main class="container">
-    <section class="panel" aria-label="Parametros do financiamento">
-      <h2>Dados do Financiamento</h2>
+  <main class="sheet">
+    <section class="section-block" aria-label="Parâmetros do financiamento">
+      <div class="section-head">
+        <h2>Dados do Financiamento</h2>
+        <span class="section-note">Valores em reais (R$)</span>
+      </div>
       <div class="form-grid">
         <div class="field">
           <label for="property-value">Valor do bem (R$)</label>
@@ -30,7 +37,7 @@
           <label for="rate-value">Taxa de juros (%)</label>
           <div class="inline-pair">
             <input id="rate-value" type="number" min="0" step="0.05" value="10.5">
-            <select id="rate-period" aria-label="Periodo da taxa">
+            <select id="rate-period" aria-label="Período da taxa">
               <option value="anual" selected>a.a.</option>
               <option value="mensal">a.m.</option>
             </select>
@@ -48,14 +55,17 @@
           <label for="strategy">Ao amortizar extra</label>
           <select id="strategy">
             <option value="prazo" selected>Abater prazo</option>
-            <option value="parcela">Reduzir prestacao</option>
+            <option value="parcela">Reduzir prestação</option>
           </select>
         </div>
       </div>
     </section>
 
-    <section class="panel" aria-label="Amortizacoes extraordinarias">
-      <h2>Amortizacoes Extras</h2>
+    <section class="section-block extras-section" aria-label="Amortizações extraordinárias">
+      <div class="section-head">
+        <h2>Amortizações Extras</h2>
+        <span class="section-note">Aportes pontuais ou recorrentes</span>
+      </div>
       <div class="extras-form">
         <div class="field">
           <label for="extra-type">Tipo</label>
@@ -69,7 +79,7 @@
           <input id="extra-amount" type="number" min="1" step="100" placeholder="Ex.: 10000">
         </div>
         <div class="field">
-          <label for="extra-month">A partir do mes</label>
+          <label for="extra-month">A partir do mês</label>
           <input id="extra-month" type="number" min="1" step="1" value="12">
         </div>
         <div class="field hidden" id="extra-interval-wrap">
@@ -81,39 +91,42 @@
       <div id="extras-list" class="extras-list"></div>
     </section>
 
-    <section id="summary-grid" class="summary-grid" aria-label="Resumo comparativo"></section>
+    <section id="summary-grid" class="ledger-strip" aria-label="Resumo comparativo"></section>
 
-    <section class="panel" aria-label="Graficos comparativos">
-      <h2>Comparativo Visual</h2>
+    <section class="section-block" aria-label="Gráficos comparativos">
+      <div class="section-head">
+        <h2>Comparativo Visual</h2>
+        <span class="section-note">Evolução mensal em R$</span>
+      </div>
       <div class="charts-grid">
         <div class="chart-box">
-          <h3>Evolucao da Parcela</h3>
+          <h3>Evolução da Parcela</h3>
           <div class="legend">
-            <span><i class="dot dot-sac"></i>SAC</span>
-            <span><i class="dot dot-price"></i>Price</span>
+            <span><i class="rule-mark mark-sac"></i>SAC</span>
+            <span><i class="rule-mark mark-price"></i>Price</span>
           </div>
           <div id="chart-installment"></div>
         </div>
         <div class="chart-box">
           <h3>Saldo Devedor</h3>
           <div class="legend">
-            <span><i class="dot dot-sac"></i>SAC</span>
-            <span><i class="dot dot-price"></i>Price</span>
+            <span><i class="rule-mark mark-sac"></i>SAC</span>
+            <span><i class="rule-mark mark-price"></i>Price</span>
           </div>
           <div id="chart-balance"></div>
         </div>
       </div>
-      <div class="chart-box">
-        <h3>Proporcao Principal vs Juros</h3>
+      <div class="chart-box ratio-box">
+        <h3>Proporção Principal vs. Juros</h3>
         <div class="legend">
-          <span><i class="dot dot-sac"></i>Principal amortizado</span>
-          <span><i class="dot dot-int"></i>Juros pagos</span>
+          <span><i class="rule-mark mark-sac"></i>Principal amortizado</span>
+          <span><i class="rule-mark mark-int"></i>Juros pagos</span>
         </div>
         <div id="chart-ratio"></div>
       </div>
     </section>
 
-    <section class="panel" aria-label="Tabela de amortizacao">
+    <section class="section-block" aria-label="Tabela de amortização">
       <div class="table-toolbar">
         <div class="tabs">
           <button id="tab-sac" type="button" class="tab-btn active">Tabela SAC</button>
@@ -125,13 +138,13 @@
         <table>
           <thead>
             <tr>
-              <th>Mes</th>
+              <th>Mês</th>
               <th>Saldo Inicial</th>
               <th>Juros</th>
-              <th>Amortizacao</th>
+              <th>Amortização</th>
               <th>Extra</th>
               <th>Seguro/Taxa</th>
-              <th>Prestacao</th>
+              <th>Prestação</th>
               <th>Saldo Final</th>
             </tr>
           </thead>
