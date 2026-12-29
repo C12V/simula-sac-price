@@ -150,16 +150,16 @@
         y: it.y,
         width: amortW,
         height: barH,
-        rx: 4,
-        fill: "#0f766e",
+        rx: 0,
+        fill: "#115e59",
       }));
       svg.appendChild(el("rect", {
         x: leftPad + amortW,
         y: it.y,
         width: intW,
         height: barH,
-        rx: 4,
-        fill: "#d97706",
+        rx: 0,
+        fill: "#9a6700",
       }));
 
       const pctAmort = total > 0 ? Math.round((it.amort / total) * 100) : 0;
@@ -182,8 +182,8 @@
     drawLineChart(
       containers.installment,
       [
-        { color: "#0f766e", values: result.sac.rows.map((r) => r.installment) },
-        { color: "#2563eb", values: result.price.rows.map((r) => r.installment) },
+        { color: "#115e59", values: result.sac.rows.map((r) => r.installment) },
+        { color: "#1e3a8a", values: result.price.rows.map((r) => r.installment) },
       ],
       maxMonths,
       formatCompactBRL
@@ -192,8 +192,8 @@
     drawLineChart(
       containers.balance,
       [
-        { color: "#0f766e", values: result.sac.rows.map((r) => r.closingBalance) },
-        { color: "#2563eb", values: result.price.rows.map((r) => r.closingBalance) },
+        { color: "#115e59", values: result.sac.rows.map((r) => r.closingBalance) },
+        { color: "#1e3a8a", values: result.price.rows.map((r) => r.closingBalance) },
       ],
       maxMonths,
       formatCompactBRL
