@@ -19,13 +19,13 @@
   function buildCsv(systemLabel, rows) {
     const header = [
       "Sistema",
-      "Mes",
+      "Mês",
       "Saldo Inicial",
       "Juros",
-      "Amortizacao",
-      "Amortizacao Extra",
+      "Amortização",
+      "Amortização Extra",
       "Seguro/Taxa",
-      "Prestacao",
+      "Prestação",
       "Total Desembolsado",
       "Saldo Final",
     ].map(sanitizeCell).join(";");
