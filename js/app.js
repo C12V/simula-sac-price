@@ -37,24 +37,24 @@
     tableBody: document.getElementById("schedule-body"),
   };
 
-  function makeCard(title, value, note, highlight) {
-    const card = document.createElement("div");
-    card.className = highlight ? "stat-card stat-highlight" : "stat-card";
+  function makeCell(title, value, note, variant) {
+    const cell = document.createElement("div");
+    cell.className = variant === "highlight" ? "ledger-cell ledger-cell-highlight" : "ledger-cell";
     const label = document.createElement("span");
-    label.className = "stat-label";
+    label.className = variant === "sac" ? "ledger-kicker is-sac" : variant === "price" ? "ledger-kicker is-price" : "ledger-kicker";
     label.textContent = title;
     const main = document.createElement("strong");
-    main.className = "stat-value";
+    main.className = "ledger-value";
     main.textContent = value;
-    card.appendChild(label);
-    card.appendChild(main);
+    cell.appendChild(label);
+    cell.appendChild(main);
     if (note) {
       const sub = document.createElement("span");
-      sub.className = "stat-note";
+      sub.className = "ledger-note";
       sub.textContent = note;
-      card.appendChild(sub);
+      cell.appendChild(sub);
     }
-    return card;
+    return cell;
   }
 
   function renderSummary(result) {
@@ -62,31 +62,33 @@
     const p = result.price.summary;
     const sav = result.savings;
 
-    const cards = [
-      makeCard(
-        "SAC: 1a -> Ultima Parcela",
+    const cells = [
+      makeCell(
+        "SAC · 1ª → Última Parcela",
         brl.format(s.firstInstallment),
-        "Final: " + brl.format(s.lastInstallment) + " (" + s.months + " meses)"
+        "Final: " + brl.format(s.lastInstallment) + " (" + s.months + " meses)",
+        "sac"
       ),
-      makeCard(
-        "Price: Parcela Base",
+      makeCell(
+        "Price · Parcela Base",
         brl.format(p.firstInstallment),
-        "Final: " + brl.format(p.lastInstallment) + " (" + p.months + " meses)"
+        "Final: " + brl.format(p.lastInstallment) + " (" + p.months + " meses)",
+        "price"
       ),
-      makeCard(
-        "Juros Totais (SAC vs Price)",
+      makeCell(
+        "Juros Totais (SAC vs. Price)",
         brl.format(s.totalInterest),
         "Price: " + brl.format(p.totalInterest)
       ),
-      makeCard(
+      makeCell(
         "Economia com Extras (SAC)",
         brl.format(sav.sacInterest),
-        sav.sacMonths > 0 ? sav.sacMonths + " meses a menos" : "Sem reducao de prazo",
-        sav.sacInterest > 0
+        sav.sacMonths > 0 ? sav.sacMonths + " meses a menos" : "Sem redução de prazo",
+        sav.sacInterest > 0 ? "highlight" : ""
       ),
     ];
 
-    els.summaryGrid.replaceChildren(...cards);
+    els.summaryGrid.replaceChildren(...cells);
   }
 
   function renderTable(result) {
@@ -119,7 +121,7 @@
     if (state.extras.length === 0) {
       const empty = document.createElement("p");
       empty.className = "muted-text";
-      empty.textContent = "Nenhuma amortizacao extra adicionada.";
+      empty.textContent = "Nenhuma amortização extra adicionada.";
       els.extrasList.replaceChildren(empty);
       return;
     }
@@ -132,10 +134,10 @@
 
       const desc = document.createElement("span");
       if (item.type === "pontual") {
-        desc.textContent = brl.format(item.amount) + " no mes " + item.startMonth;
+        desc.textContent = brl.format(item.amount) + " no mês " + item.startMonth;
       } else {
         desc.textContent =
-          brl.format(item.amount) + " a cada " + item.interval + " mes(es) a partir do mes " + item.startMonth;
+          brl.format(item.amount) + " a cada " + item.interval + " mês(es) a partir do mês " + item.startMonth;
       }
 
       const btn = document.createElement("button");
